@@ -1,7 +1,10 @@
 #include <iostream>
 #include <filesystem>
 #include <fstream>
-#include <Algorithm/Aho-Corasick.hpp>
+#include <chrono>
+#include <limits>
+#include <cctype>
+#include "Algorithm/Aho-Corasick.hpp"
 #include <poppler/cpp/poppler-document.h>
 #include <poppler/cpp/poppler-page.h>
 
@@ -22,6 +25,14 @@ std::string extractFromPDF(const fs::path& pdf_Path){
         }
     }
     return full_text;
+}
+
+std::string toLowercase(const std::string& text){
+    std::string result = text;
+    for (char &c : result) {
+        c = std::tolower(c);
+    }
+    return result;
 }
 
 int main(){
@@ -68,9 +79,9 @@ int main(){
 
     while(std::getline(infile, keyword)){
         if(!keyword.empty()){
-            ac.insert(keyword);
+            ac.insert(toLowercase(keyword));
+            word_count++;
         }
-        word_count++;
     }
 
     ac.build();
@@ -87,7 +98,7 @@ int main(){
         if(entry.path().extension() == ".pdf"){
             total_cvs++;
             std::string cv_text = extractFromPDF(entry.path());
-
+            cv_text = toLowercase(cv_text);
 
             vector<Match> matches = ac.search(cv_text);
             int count = matches.size();

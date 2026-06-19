@@ -1,0 +1,30 @@
+pilot
+avionics
+boeing
+airbus
+faa
+easa
+atpl
+aerodynamics
+maintenance
+mechanic
+propulsion
+navigation
+air traffic
+safety management
+flight operations
+cabin crew
+dispatcher
+hangar
+logistics
+cargo
+turbofan
+hydraulics
+airworthiness
+ifr
+vfr
+telemetry
+meteorology
+ground handling
+cockpit
+ramp agent

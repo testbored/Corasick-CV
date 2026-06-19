@@ -1,0 +1,30 @@
+ledger
+audit
+gaap
+ifrs
+cpa
+taxation
+bookkeeping
+payroll
+reconciliation
+depreciation
+balance sheet
+cash flow
+revenue
+forecasting
+compliance
+invoice
+equity
+liability
+sarbanes-oxley
+quickbooks
+sap
+excel
+valuation
+capital
+amortization
+budgeting
+variance analysis
+accounts payable
+accounts receivable
+financial reporting

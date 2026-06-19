@@ -29,5 +29,4 @@ class AhoCorasick{
         void build();
         void insert(const string& word);
         vector<Match> search(const string& text);
-        int getmatchingWords();
 };

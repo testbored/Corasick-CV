@@ -1,4 +1,4 @@
-#include <Aho-Corasick.hpp>
+#include "Aho-Corasick.hpp"
 
 using namespace std;
 
@@ -60,7 +60,7 @@ vector<Match> AhoCorasick::search(const string& text){
 
     for(int i = 0; i < text.size(); i++){
         char ch = text[i];
-        while(curr != root && !(curr->children.find(ch) == curr->children.end())){
+        while(curr != root && (curr->children.find(ch) == curr->children.end())){
             curr = curr->fail;
         }
 
@@ -79,6 +79,7 @@ vector<Match> AhoCorasick::search(const string& text){
                 tempMatch.word = temp->word;
                 result.push_back(tempMatch);
             }
+            temp = temp->dictlink;
         }
     }
 
